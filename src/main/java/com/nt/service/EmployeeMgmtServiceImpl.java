@@ -1,5 +1,7 @@
 package com.nt.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +16,10 @@ public class EmployeeMgmtServiceImpl implements IEmployeeMgmtService {
 		//use repository
 		int idVal=empRepo.save(emp).getEmpno();
 		return "Employee is saved with id Value :: ==> "+idVal;
+	}
+	@Override
+	public List<Employee> showEmployees() {
+	     return empRepo.findAll();
 	}
 
 }

@@ -19,14 +19,19 @@ public class CollectionMappingTestRunner implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		try {
-			Employee emp = new Employee("Bhushan Patil", "Nandurbar", 
-					                                          List.of("Vikas","Ajay","Bhavesh"), 
+			Employee emp = new Employee("Vijay Pawar", "Nandurbar", 
+					                                          List.of("Vinod","Ajoy","Bharat"), 
 					                                          Set.of(999999934L,8888888L,7777777L),
 					                                          Map.of("Aadhar","454545","PAN","GRMPP9189N","Voter ID","45491348"));
 			String msg=empService.registerEmployee(emp);
 			System.out.println(msg);
 		} catch (Exception e) {
 			e.printStackTrace();
+		}
+		try {
+			empService.showEmployees().forEach(System.out::println);
+		} catch (Exception e) {
+		   e.printStackTrace();
 		}
 
 	}
